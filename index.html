@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine Flower</title>
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(to bottom, #ff9a9e, #fad0c4);
+        font-family: 'Poppins', sans-serif;
+        overflow: hidden;
+    }
+
+    .container {
+        text-align: center;
+    }
+
+    .flower {
+        position: relative;
+        width: 150px;
+        height: 150px;
+        margin: 0 auto;
+        transform: scale(0);
+        transition: transform 1.5s ease-in-out;
+    }
+
+    .petal {
+        position: absolute;
+        width: 70px;
+        height: 100px;
+        background: #ff3366;
+        border-radius: 50%;
+        top: 25px;
+        left: 40px;
+        transform-origin: bottom center;
+    }
+
+    .petal:nth-child(1) { transform: rotate(0deg); }
+    .petal:nth-child(2) { transform: rotate(60deg); }
+    .petal:nth-child(3) { transform: rotate(120deg); }
+    .petal:nth-child(4) { transform: rotate(180deg); }
+    .petal:nth-child(5) { transform: rotate(240deg); }
+    .petal:nth-child(6) { transform: rotate(300deg); }
+
+    .center {
+        position: absolute;
+        width: 60px;
+        height: 60px;
+        background: yellow;
+        border-radius: 50%;
+        top: 45px;
+        left: 45px;
+    }
+
+    .stem {
+        width: 8px;
+        height: 150px;
+        background: green;
+        margin: 0 auto;
+        margin-top: -20px;
+    }
+
+    button {
+        margin-top: 30px;
+        padding: 12px 25px;
+        border: none;
+        border-radius: 25px;
+        background: #ff3366;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background: #ff1a4d;
+    }
+
+    .message {
+        margin-top: 20px;
+        font-size: 20px;
+        color: #fff;
+        opacity: 0;
+        transition: opacity 2s;
+    }
+
+    .show {
+        transform: scale(1);
+    }
+
+    .visible {
+        opacity: 1;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <div class="flower" id="flower">
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="center"></div>
+    </div>
+    <div class="stem"></div>
+
+    <button onclick="bloomFlower()">Click for Valentine Surprise ❤️</button>
+    <div class="message" id="message">
+        Happy Valentine's Day 💖<br>
+        You Make My Heart Bloom 🌸
+    </div>
+</div>
+
+<script>
+function bloomFlower() {
+    document.getElementById("flower").classList.add("show");
+    document.getElementById("message").classList.add("visible");
+}
+</script>
+
+</body>
+</html>
